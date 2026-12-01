@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-01T19:00:34+02:00",
+  "fetchedAt": "2026-12-01T19:44:36+02:00",
   "publishedThrough": "2026-12-15",
   "days": [
     {
@@ -325,8 +325,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 4,
-          "spotsLeft": 14,
+          "booked": 5,
+          "spotsLeft": 13,
           "available": true,
           "blocked": false
         },
@@ -472,10 +472,10 @@
           "level": 6,
           "area": "reef",
           "side": "right",
-          "capacity": 1,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 1,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -1035,8 +1035,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 1,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
