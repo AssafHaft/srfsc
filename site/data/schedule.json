@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05T13:59:08+02:00",
+  "fetchedAt": "2026-12-05T14:58:26+02:00",
   "publishedThrough": "2026-12-19",
   "days": [
     {
@@ -255,8 +255,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 3,
-          "spotsLeft": 15,
+          "booked": 4,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
@@ -269,8 +269,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 4,
-          "spotsLeft": 14,
+          "booked": 5,
+          "spotsLeft": 13,
           "available": true,
           "blocked": false
         }
@@ -389,8 +389,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 2,
+          "spotsLeft": 13,
           "available": true,
           "blocked": false
         },
@@ -593,8 +593,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 1,
+          "spotsLeft": 17,
           "available": true,
           "blocked": false
         },
@@ -1007,8 +1007,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 20,
-          "booked": 4,
-          "spotsLeft": 16,
+          "booked": 5,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         },
@@ -1217,8 +1217,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 10,
-          "booked": 3,
-          "spotsLeft": 7,
+          "booked": 4,
+          "spotsLeft": 6,
           "available": true,
           "blocked": false
         },
@@ -1617,8 +1617,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 20,
-          "booked": 5,
-          "spotsLeft": 15,
+          "booked": 6,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
@@ -1863,8 +1863,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 19,
-          "booked": 0,
-          "spotsLeft": 19,
+          "booked": 1,
+          "spotsLeft": 18,
           "available": true,
           "blocked": false
         },
@@ -2235,8 +2235,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 2,
-          "spotsLeft": 13,
+          "booked": 3,
+          "spotsLeft": 12,
           "available": true,
           "blocked": false
         },
