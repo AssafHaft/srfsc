@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-06T10:20:32+02:00",
+  "fetchedAt": "2026-12-06T13:56:49+02:00",
   "publishedThrough": "2026-12-20",
   "days": [
     {
@@ -129,8 +129,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 20,
-          "booked": 2,
-          "spotsLeft": 18,
+          "booked": 3,
+          "spotsLeft": 17,
           "available": true,
           "blocked": false
         },
@@ -143,8 +143,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 20,
-          "booked": 4,
-          "spotsLeft": 16,
+          "booked": 5,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         },
@@ -157,8 +157,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 2,
-          "spotsLeft": 13,
+          "booked": 4,
+          "spotsLeft": 11,
           "available": true,
           "blocked": false
         },
@@ -171,8 +171,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 5,
+          "spotsLeft": 10,
           "available": true,
           "blocked": false
         }
@@ -181,8 +181,8 @@
     {
       "date": "2026-12-07",
       "open": "08:00",
-      "close": "18:00",
-      "closed": null,
+      "close": "17:00",
+      "closed": "הפארק סגור לצורך תחזוקה",
       "sessions": [
         {
           "id": 48478,
@@ -192,10 +192,10 @@
           "level": 4,
           "area": "reef",
           "side": "right",
-          "capacity": 18,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -206,10 +206,10 @@
           "level": 4,
           "area": "reef",
           "side": "left",
-          "capacity": 18,
-          "booked": 3,
-          "spotsLeft": 15,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -220,10 +220,10 @@
           "level": 5,
           "area": "reef",
           "side": "right",
-          "capacity": 15,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 15,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -234,10 +234,10 @@
           "level": 5,
           "area": "reef",
           "side": "left",
-          "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -249,8 +249,8 @@
           "area": "bay",
           "side": "left",
           "capacity": 10,
-          "booked": 2,
-          "spotsLeft": 8,
+          "booked": 0,
+          "spotsLeft": 10,
           "available": true,
           "blocked": false
         },
@@ -262,10 +262,10 @@
           "level": 2,
           "area": "reef",
           "side": "right",
-          "capacity": 12,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 12,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -276,10 +276,10 @@
           "level": 2,
           "area": "reef",
           "side": "left",
-          "capacity": 20,
-          "booked": 1,
-          "spotsLeft": 19,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -290,10 +290,10 @@
           "level": 7,
           "area": "reef",
           "side": "right",
-          "capacity": 12,
-          "booked": 1,
-          "spotsLeft": 11,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -304,38 +304,10 @@
           "level": 7,
           "area": "reef",
           "side": "left",
-          "capacity": 12,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 12,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 50654,
-          "start": "11:30",
-          "end": "13:00",
-          "name": "שיעור גלישה לילדים מתחילים (גיל: 11-16 ) - ספשייל חנוכה",
-          "level": 0,
-          "area": "bay",
-          "side": "right",
-          "capacity": 9,
-          "booked": 0,
-          "spotsLeft": 9,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 50655,
-          "start": "11:30",
-          "end": "13:00",
-          "name": "שיעור גלישה לילדים מתחילים (גיל: 7-10 ) - ספשייל חנוכה",
-          "level": 0,
-          "area": "bay",
-          "side": "right",
-          "capacity": 9,
-          "booked": 0,
-          "spotsLeft": 9,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -346,9 +318,9 @@
           "level": 2,
           "area": "reef",
           "side": "right",
-          "capacity": 12,
-          "booked": 3,
-          "spotsLeft": 9,
+          "capacity": 8,
+          "booked": 0,
+          "spotsLeft": 8,
           "available": true,
           "blocked": false
         },
@@ -360,10 +332,10 @@
           "level": 2,
           "area": "reef",
           "side": "left",
-          "capacity": 20,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 20,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -374,10 +346,10 @@
           "level": 5,
           "area": "reef",
           "side": "right",
-          "capacity": 15,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 15,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -388,10 +360,10 @@
           "level": 5,
           "area": "reef",
           "side": "left",
-          "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -402,10 +374,10 @@
           "level": 4,
           "area": "reef",
           "side": "right",
-          "capacity": 18,
-          "booked": 1,
-          "spotsLeft": 17,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -416,10 +388,10 @@
           "level": 4,
           "area": "reef",
           "side": "left",
-          "capacity": 18,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -430,10 +402,10 @@
           "level": 3,
           "area": "reef",
           "side": "right",
-          "capacity": 18,
-          "booked": 2,
-          "spotsLeft": 16,
-          "available": true,
+          "capacity": 0,
+          "booked": 0,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -444,10 +416,10 @@
           "level": 3,
           "area": "reef",
           "side": "left",
-          "capacity": 18,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -458,10 +430,10 @@
           "level": 4,
           "area": "reef",
           "side": "right",
-          "capacity": 18,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         },
         {
@@ -472,38 +444,10 @@
           "level": 4,
           "area": "reef",
           "side": "left",
-          "capacity": 18,
+          "capacity": 0,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48496,
-          "start": "17:00",
-          "end": "18:00",
-          "name": "L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות",
-          "level": 2,
-          "area": "reef",
-          "side": "right",
-          "capacity": 20,
-          "booked": 0,
-          "spotsLeft": 20,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48497,
-          "start": "17:00",
-          "end": "18:00",
-          "name": "L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות",
-          "level": 2,
-          "area": "reef",
-          "side": "left",
-          "capacity": 20,
-          "booked": 0,
-          "spotsLeft": 20,
-          "available": true,
+          "spotsLeft": 0,
+          "available": false,
           "blocked": false
         }
       ]
@@ -551,8 +495,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 10,
+          "spotsLeft": 5,
           "available": true,
           "blocked": false
         },
@@ -607,8 +551,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 20,
-          "booked": 5,
-          "spotsLeft": 15,
+          "booked": 6,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
@@ -621,8 +565,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 20,
-          "booked": 1,
-          "spotsLeft": 19,
+          "booked": 2,
+          "spotsLeft": 18,
           "available": true,
           "blocked": false
         },
@@ -704,8 +648,8 @@
           "level": 4,
           "area": "reef",
           "side": "right",
-          "capacity": 18,
-          "booked": 3,
+          "capacity": 17,
+          "booked": 2,
           "spotsLeft": 15,
           "available": true,
           "blocked": false
@@ -719,8 +663,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 1,
-          "spotsLeft": 17,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
@@ -841,7 +785,7 @@
     {
       "date": "2026-12-09",
       "open": "08:00",
-      "close": "19:00",
+      "close": "18:00",
       "closed": null,
       "sessions": [
         {
@@ -937,8 +881,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 1,
+          "spotsLeft": 17,
           "available": true,
           "blocked": false
         },
@@ -965,8 +909,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
@@ -1007,8 +951,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
+          "booked": 0,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         },
@@ -1041,37 +985,9 @@
           "blocked": false
         },
         {
-          "id": 48544,
+          "id": 51110,
           "start": "15:00",
           "end": "16:00",
-          "name": "L5 - Expert  (T2 Only)",
-          "level": 5,
-          "area": "reef",
-          "side": "right",
-          "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48545,
-          "start": "15:00",
-          "end": "16:00",
-          "name": "L5 - Expert  (T2 Only)",
-          "level": 5,
-          "area": "reef",
-          "side": "left",
-          "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48546,
-          "start": "16:00",
-          "end": "17:00",
           "name": "L3 - Intermediate (M3)",
           "level": 3,
           "area": "reef",
@@ -1083,9 +999,9 @@
           "blocked": false
         },
         {
-          "id": 48547,
-          "start": "16:00",
-          "end": "17:00",
+          "id": 51109,
+          "start": "15:00",
+          "end": "16:00",
           "name": "L3 - Intermediate (M3)",
           "level": 3,
           "area": "reef",
@@ -1097,51 +1013,51 @@
           "blocked": false
         },
         {
-          "id": 50687,
-          "start": "17:00",
-          "end": "18:00",
-          "name": "L7 - Ocean T (T3)",
-          "level": 7,
+          "id": 51112,
+          "start": "16:00",
+          "end": "17:00",
+          "name": "L5 - Expert  (T2 Only)",
+          "level": 5,
           "area": "reef",
           "side": "right",
-          "capacity": 12,
+          "capacity": 15,
           "booked": 0,
-          "spotsLeft": 12,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         },
         {
-          "id": 50686,
-          "start": "17:00",
-          "end": "18:00",
-          "name": "L7 - Ocean T (T3)",
-          "level": 7,
+          "id": 51111,
+          "start": "16:00",
+          "end": "17:00",
+          "name": "L5 - Expert  (T2 Only)",
+          "level": 5,
           "area": "reef",
           "side": "left",
-          "capacity": 12,
+          "capacity": 15,
           "booked": 0,
-          "spotsLeft": 12,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         },
         {
-          "id": 48550,
-          "start": "18:00",
-          "end": "19:00",
+          "id": 51108,
+          "start": "17:00",
+          "end": "18:00",
           "name": "L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות",
           "level": 2,
           "area": "reef",
           "side": "right",
           "capacity": 20,
-          "booked": 6,
-          "spotsLeft": 14,
+          "booked": 1,
+          "spotsLeft": 19,
           "available": true,
           "blocked": false
         },
         {
-          "id": 48551,
-          "start": "18:00",
-          "end": "19:00",
+          "id": 51107,
+          "start": "17:00",
+          "end": "18:00",
           "name": "L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות",
           "level": 2,
           "area": "reef",
@@ -1157,7 +1073,7 @@
     {
       "date": "2026-12-10",
       "open": "08:00",
-      "close": "19:00",
+      "close": "18:00",
       "closed": null,
       "sessions": [
         {
@@ -1238,9 +1154,9 @@
           "level": 2,
           "area": "reef",
           "side": "right",
-          "capacity": 20,
+          "capacity": 10,
           "booked": 1,
-          "spotsLeft": 19,
+          "spotsLeft": 9,
           "available": true,
           "blocked": false
         },
@@ -1308,9 +1224,9 @@
           "level": 2,
           "area": "reef",
           "side": "right",
-          "capacity": 20,
+          "capacity": 10,
           "booked": 0,
-          "spotsLeft": 20,
+          "spotsLeft": 10,
           "available": true,
           "blocked": false
         },
@@ -1463,36 +1379,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 2,
-          "spotsLeft": 13,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 50798,
-          "start": "18:00",
-          "end": "19:00",
-          "name": "L4 – Advanced (M4 Only)",
-          "level": 4,
-          "area": "reef",
-          "side": "right",
-          "capacity": 18,
           "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 50797,
-          "start": "18:00",
-          "end": "19:00",
-          "name": "L4 – Advanced (M4 Only)",
-          "level": 4,
-          "area": "reef",
-          "side": "left",
-          "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "spotsLeft": 15,
           "available": true,
           "blocked": false
         }
@@ -1501,7 +1389,7 @@
     {
       "date": "2026-12-11",
       "open": "07:00",
-      "close": "18:00",
+      "close": "17:00",
       "closed": null,
       "sessions": [
         {
@@ -1639,8 +1527,8 @@
           "area": "bay",
           "side": "right",
           "capacity": 7,
-          "booked": 0,
-          "spotsLeft": 7,
+          "booked": 3,
+          "spotsLeft": 4,
           "available": true,
           "blocked": false
         },
@@ -1827,37 +1715,9 @@
           "blocked": false
         },
         {
-          "id": 48600,
+          "id": 51104,
           "start": "16:00",
           "end": "17:00",
-          "name": "L4 – Advanced (M4 Only)",
-          "level": 4,
-          "area": "reef",
-          "side": "right",
-          "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48601,
-          "start": "16:00",
-          "end": "17:00",
-          "name": "L4 – Advanced (M4 Only)",
-          "level": 4,
-          "area": "reef",
-          "side": "left",
-          "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
-          "available": true,
-          "blocked": false
-        },
-        {
-          "id": 48602,
-          "start": "17:00",
-          "end": "18:00",
           "name": "L5 - Expert  (T2 Only)",
           "level": 5,
           "area": "reef",
@@ -1869,9 +1729,9 @@
           "blocked": false
         },
         {
-          "id": 48603,
-          "start": "17:00",
-          "end": "18:00",
+          "id": 51103,
+          "start": "16:00",
+          "end": "17:00",
           "name": "L5 - Expert  (T2 Only)",
           "level": 5,
           "area": "reef",
@@ -2909,8 +2769,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 1,
+          "spotsLeft": 17,
           "available": true,
           "blocked": false
         },
@@ -4045,10 +3905,10 @@
           "blocked": false
         },
         {
-          "id": 48757,
+          "id": 51115,
           "start": "16:00",
           "end": "17:00",
-          "name": "L4 – Advanced (T1 Only)",
+          "name": "L4 – Advanced (M4 Only)",
           "level": 4,
           "area": "reef",
           "side": "right",
@@ -4059,16 +3919,16 @@
           "blocked": false
         },
         {
-          "id": 48758,
+          "id": 51114,
           "start": "16:00",
           "end": "17:00",
-          "name": "L4 – Advanced (T1 Only)",
+          "name": "WaveSki",
           "level": 4,
           "area": "reef",
           "side": "left",
-          "capacity": 18,
+          "capacity": 12,
           "booked": 0,
-          "spotsLeft": 18,
+          "spotsLeft": 12,
           "available": true,
           "blocked": false
         },
@@ -4109,8 +3969,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 4,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
