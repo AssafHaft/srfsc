@@ -264,7 +264,7 @@
     {"id":50136,"date":"2026-12-06","start":"11:30","end":"13:00","level":0,"area":"bay","side":"right","kids":true,"name":17,"kind":"lesson","capacity":9,"booked":0,"final":false,"pace":[[14213,0]]},
     {"id":50146,"date":"2026-12-06","start":"11:30","end":"13:00","level":0,"area":"bay","side":"left","kids":false,"name":15,"kind":"lesson","capacity":7,"booked":0,"final":false,"pace":[[14213,0]]},
     {"id":49182,"date":"2026-12-06","start":"12:00","end":"13:00","level":2,"area":"reef","side":"right","kids":false,"name":3,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[20802,0]]},
-    {"id":50770,"date":"2026-12-06","start":"12:00","end":"13:00","level":2,"area":"reef","side":"right","kids":false,"name":3,"kind":"surf","capacity":20,"booked":3,"final":false,"pace":[[4779,0],[2160,1],[1321,0],[809,1],[100,3]]},
+    {"id":50770,"date":"2026-12-06","start":"12:00","end":"13:00","level":2,"area":"reef","side":"right","kids":false,"name":3,"kind":"surf","capacity":20,"booked":2,"final":false,"pace":[[4779,0],[2160,1],[1321,0],[809,1],[100,3],[99,2]]},
     {"id":49181,"date":"2026-12-06","start":"12:00","end":"13:00","level":2,"area":"reef","side":"left","kids":false,"name":3,"kind":"surf","capacity":20,"booked":0,"final":false,"pace":[[20802,0]]},
     {"id":50769,"date":"2026-12-06","start":"12:00","end":"13:00","level":2,"area":"reef","side":"left","kids":false,"name":3,"kind":"surf","capacity":20,"booked":4,"final":false,"pace":[[4779,0],[1321,2],[486,3],[100,4]]},
     {"id":48464,"date":"2026-12-06","start":"13:00","end":"14:00","level":7,"area":"reef","side":"right","kids":false,"name":6,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[20862,0]]},
