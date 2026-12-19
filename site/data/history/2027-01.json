@@ -1,6 +1,6 @@
 {
   "month": "2027-01",
-  "names": ["L4 – Advanced (M4 Only)","L5- T-Time Mega Turns (T1+T2)","Chasing Fun","L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות","L6 - Pro (T2+B2)","L1 Improvers (M1) - כולל גלשן סופט וחליפה ללא עלות","L3 - Intermediate (M3)","L4 – Advanced (T1 Only)","L5 - Expert  (T2 Only)","L7 - Ocean T (T3)","L6 - 2B Or Not 2B (B2+B3) - Barrel Fest","L7 - Turns to Barrels"],
+  "names": ["L4 – Advanced (M4 Only)","L5- T-Time Mega Turns (T1+T2)","Chasing Fun","L2 Improvers (M2) - כולל גלשן סופט וחליפה ללא עלות","L6 - Pro (T2+B2)","L1 Improvers (M1) - כולל גלשן סופט וחליפה ללא עלות","L3 - Intermediate (M3)","L4 – Advanced (T1 Only)","L5 - Expert  (T2 Only)","L7 - Ocean T (T3)","L6 - 2B Or Not 2B (B2+B3) - Barrel Fest","L7 - Turns to Barrels","L6 Pro (T2+B2)"],
   "closed": [],
   "sessions": [
     {"id":49127,"date":"2027-01-01","start":"07:00","end":"08:00","level":4,"area":"reef","side":"right","kids":false,"name":0,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[19881,0]]},
@@ -50,6 +50,28 @@
     {"id":49171,"date":"2027-01-02","start":"18:00","end":"19:00","level":4,"area":"reef","side":"right","kids":false,"name":7,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[21125,0]]},
     {"id":49172,"date":"2027-01-02","start":"18:00","end":"19:00","level":4,"area":"reef","side":"left","kids":false,"name":7,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[21125,0]]},
     {"id":49173,"date":"2027-01-02","start":"19:00","end":"20:00","level":5,"area":"reef","side":"right","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[21185,0]]},
-    {"id":49174,"date":"2027-01-02","start":"19:00","end":"20:00","level":5,"area":"reef","side":"left","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[21185,0]]}
+    {"id":49174,"date":"2027-01-02","start":"19:00","end":"20:00","level":5,"area":"reef","side":"left","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[21185,0]]},
+    {"id":51544,"date":"2027-01-03","start":"07:00","end":"08:00","level":4,"area":"reef","side":"right","kids":false,"name":0,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20569,0]]},
+    {"id":51545,"date":"2027-01-03","start":"07:00","end":"08:00","level":4,"area":"reef","side":"left","kids":false,"name":0,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20569,0]]},
+    {"id":51546,"date":"2027-01-03","start":"08:00","end":"09:00","level":5,"area":"reef","side":"right","kids":false,"name":1,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20629,0]]},
+    {"id":51547,"date":"2027-01-03","start":"08:00","end":"09:00","level":5,"area":"reef","side":"left","kids":false,"name":1,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20629,0]]},
+    {"id":51548,"date":"2027-01-03","start":"09:00","end":"10:00","level":2,"area":"reef","side":"right","kids":false,"name":3,"kind":"surf","capacity":20,"booked":0,"final":false,"pace":[[20689,0]]},
+    {"id":51549,"date":"2027-01-03","start":"09:00","end":"10:00","level":2,"area":"reef","side":"left","kids":false,"name":3,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20689,0]]},
+    {"id":51550,"date":"2027-01-03","start":"10:00","end":"11:00","level":5,"area":"reef","side":"right","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20749,0]]},
+    {"id":51551,"date":"2027-01-03","start":"10:00","end":"11:00","level":5,"area":"reef","side":"left","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20749,0]]},
+    {"id":51552,"date":"2027-01-03","start":"11:00","end":"12:00","level":3,"area":"reef","side":"right","kids":false,"name":6,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20809,0]]},
+    {"id":51553,"date":"2027-01-03","start":"11:00","end":"12:00","level":3,"area":"reef","side":"left","kids":false,"name":6,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20809,0]]},
+    {"id":51554,"date":"2027-01-03","start":"12:00","end":"13:00","level":5,"area":"reef","side":"right","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20869,0]]},
+    {"id":51555,"date":"2027-01-03","start":"12:00","end":"13:00","level":5,"area":"reef","side":"left","kids":false,"name":8,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[20869,0]]},
+    {"id":51556,"date":"2027-01-03","start":"13:00","end":"14:00","level":7,"area":"reef","side":"right","kids":false,"name":9,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[20929,0]]},
+    {"id":51557,"date":"2027-01-03","start":"13:00","end":"14:00","level":7,"area":"reef","side":"left","kids":false,"name":9,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[20929,0]]},
+    {"id":51558,"date":"2027-01-03","start":"14:00","end":"15:00","level":4,"area":"reef","side":"right","kids":false,"name":7,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20989,0]]},
+    {"id":51559,"date":"2027-01-03","start":"14:00","end":"15:00","level":4,"area":"reef","side":"left","kids":false,"name":7,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[20989,0]]},
+    {"id":51560,"date":"2027-01-03","start":"15:00","end":"16:00","level":7,"area":"reef","side":"right","kids":false,"name":11,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[21049,0]]},
+    {"id":51561,"date":"2027-01-03","start":"15:00","end":"16:00","level":7,"area":"reef","side":"left","kids":false,"name":11,"kind":"surf","capacity":12,"booked":0,"final":false,"pace":[[21049,0]]},
+    {"id":51562,"date":"2027-01-03","start":"16:00","end":"17:00","level":4,"area":"reef","side":"right","kids":false,"name":0,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[21109,0]]},
+    {"id":51563,"date":"2027-01-03","start":"16:00","end":"17:00","level":4,"area":"reef","side":"left","kids":false,"name":0,"kind":"surf","capacity":18,"booked":0,"final":false,"pace":[[21109,0]]},
+    {"id":51564,"date":"2027-01-03","start":"17:00","end":"18:00","level":6,"area":"reef","side":"right","kids":false,"name":12,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[21169,0]]},
+    {"id":51565,"date":"2027-01-03","start":"17:00","end":"18:00","level":6,"area":"reef","side":"left","kids":false,"name":12,"kind":"surf","capacity":15,"booked":0,"final":false,"pace":[[21169,0]]}
   ]
 }
