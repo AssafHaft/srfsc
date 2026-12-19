@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T00:10:44+02:00",
+  "fetchedAt": "2026-12-20T01:06:57+02:00",
   "publishedThrough": "2027-01-03",
   "days": [
     {
@@ -339,8 +339,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
+          "booked": 2,
+          "spotsLeft": 13,
           "available": true,
           "blocked": false
         }
@@ -1547,8 +1547,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
