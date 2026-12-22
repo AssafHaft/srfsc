@@ -1,9 +1,9 @@
 # SRF Park TLV session board
 
-A glanceable Hebrew schedule of surf sessions at [SRF Park TLV](https://www.srfparktlv.co.il/sessions/?zone=reef-right%7Creef-left%7Cbay): opening hours, the wave level of every session, and spots left on each side, with today always front and centre. A second tab, "ניתוח", analyses the park's history: occupancy, strong and weak slots, trends, fill speed and the sessions at risk in the next two days.
+A glanceable Hebrew schedule of surf sessions at [SRF Park TLV](https://www.srfparktlv.co.il/sessions/?zone=reef-right%7Creef-left%7Cbay): opening hours, the wave level of every session, and spots left on each side, with today always front and centre. The arrows (on screen or on the keyboard) and the date picker move by day, week or month, back to the first recorded session on 2.4.2025. A second tab, "ניתוח", analyses the park's history: occupancy, strong and weak slots, trends, fill speed and the sessions at risk in the next two days.
 
 - Site: https://assafhaft.github.io/srfsc/
-- Design: [schedule](docs/superpowers/specs/2026-09-10-surf-schedule-design.md), [analysis](docs/superpowers/specs/2026-09-11-schedule-analysis-design.md), [CMS import](docs/superpowers/specs/2026-09-12-cms-import-design.md)
+- Design: [schedule](docs/superpowers/specs/2026-09-10-surf-schedule-design.md), [analysis](docs/superpowers/specs/2026-09-11-schedule-analysis-design.md), [CMS import](docs/superpowers/specs/2026-09-12-cms-import-design.md), [going back in the schedule](docs/superpowers/specs/2026-12-22-schedule-backlog-design.md)
 
 ## How it works
 
@@ -12,6 +12,8 @@ GitHub Actions runs every half hour (06:17–23:47 Israel time) and whenever som
 1. `scraper/scrape.mjs` reads the park's schedule API and writes `site/data/schedule.json`.
 2. `scraper/update-history.mjs` records that snapshot into the monthly history files in `site/data/history/`, and takes the park's final counts for the last 3 days.
 3. The workflow commits `site/data/` and deploys `site/` to GitHub Pages.
+
+The schedule shows today and later from `schedule.json`, and every past day from the history files, which it loads only when someone goes back. Upcoming days show spots left; past days show how many people booked. Days with nothing in the history say so ("אין סשנים רשומים") rather than guess why.
 
 The page is static HTML and JavaScript with no build step and no dependencies. The analysis tab computes everything in the browser from the history files, and revenue figures are estimates at the list prices in `site/config.js`.
 

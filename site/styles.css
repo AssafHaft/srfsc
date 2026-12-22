@@ -97,6 +97,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .blk .spot { min-width: 16px; font-size: 12px; line-height: 18px; }
 .blk .spot.full { font-size: 11px; }
 .blk .pier-line { margin: 0 3px; }
+/* several sessions on one side at once: a line each, sharing the block's height */
+.blk.dense { gap: 0; padding-block: 1px; }
+.blk.dense .bt { line-height: 13px; }
+.blk.dense .sess { height: calc((100% - 13px) / var(--lines)); }
+.blk.dense .chip { height: min(16px, 100%); }
+.blk.dense .spot { line-height: 1; }
+.blk.dense .pier-line { height: 10px; }
 .is-today .blk { background: var(--deep-3); border-color: var(--deep-2); }
 .is-today .spot.full { color: var(--mist-2); }
 .is-today .pier-line { background: var(--deep-2); }
@@ -108,7 +115,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bay-swatch { display: inline-block; width: 22px; height: 14px; border-radius: 4px; background: var(--sand-tint); border: 1px solid var(--sand-line); }
 
 /* month */
-.month-title { font-family: var(--display); font-weight: 400; font-size: 24px; margin: 4px 0 12px; }
 .month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
 .mh { font-size: 13px; color: var(--mist); padding: 0 10px 2px; }
 .mh .s { display: none; }
@@ -122,23 +128,34 @@ button.mc:hover { border-color: var(--deep); }
 .mc .free { font-size: 13px; font-weight: 500; margin-top: auto; }
 .strip { display: flex; gap: 2px; height: 8px; }
 .strip i { flex: 1; border-radius: 2px; }
-.mc.is-past { background: transparent; border-color: transparent; color: var(--mist-2); }
+.mc.is-blank { background: transparent; border-color: transparent; color: var(--mist-2); }
+.mc.is-past { background: transparent; }
+.mc.is-past .free { color: var(--mist); }
 .mc.is-empty, .mc.is-closed { background: transparent; }
+.mc.is-out { border-color: transparent; }
+.mc.is-out > * { opacity: .45; }
 .mc.is-unpub { background: transparent; border: 1px dashed var(--mist-2); }
 .mc .closed { font-weight: 600; font-size: 14px; }
 .mc.is-today { background: var(--deep); border-color: var(--deep); color: var(--foam); }
 .mc.is-today .meta { color: var(--mist-2); }
 
+/* the heading beside the arrows, for day, week and month; aligned to the top so the arrows never move */
+.view-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
+.view-head .kicker { font-size: 14px; font-weight: 600; }
+.view-head .back { text-decoration: underline; text-underline-offset: 3px; }
+.view-head .dd { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.05; margin: 0; }
+.view-head .open { font-size: 16px; font-weight: 500; margin-top: 6px; }
+.view-head .sub { font-size: 14px; color: var(--mist); }
+
 /* day */
-.day-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin: 4px 0 16px; }
-.day-head .kicker { font-size: 14px; font-weight: 600; }
-.day-head .dd { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.05; margin: 0; }
-.day-head .open { font-size: 16px; font-weight: 500; margin-top: 6px; }
-.day-head .sub { font-size: 14px; color: var(--mist); }
 .past-toggle { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
-.nav { display: flex; gap: 8px; }
-.nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--deck); display: inline-grid; place-items: center; }
-.nav button:hover { border-color: var(--deep); }
+.nav { display: flex; gap: 8px; flex: none; margin-top: 6px; }
+.nav button, .nav-date { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--deck); display: inline-grid; place-items: center; }
+.nav button:hover:enabled, .nav-date:hover { border-color: var(--deep); }
+.nav button:disabled { color: var(--mist-2); background: transparent; cursor: default; }
+.nav-date { position: relative; overflow: hidden; }
+.nav-date:focus-within { outline: 2px solid var(--deep); outline-offset: 2px; }
+.nav-date input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0; font-size: 16px; cursor: pointer; }
 .nav svg { width: 18px; height: 18px; }
 .list { background: var(--deck); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .row { display: grid; grid-template-columns: 110px 36px minmax(0, 1fr) minmax(250px, 320px); gap: 14px; align-items: center; padding: 11px 18px; border-top: 1px solid var(--line); }
@@ -157,6 +174,11 @@ button.mc:hover { border-color: var(--deep); }
 .side-l { display: none; font-size: 12px; color: var(--mist); min-width: 34px; }
 .bar { flex: 1; height: 6px; border-radius: 3px; background: #E4ECEB; overflow: hidden; }
 .bar i { display: block; height: 100%; border-radius: 3px; }
+.row .side .spot.ltr { min-width: 40px; text-align: end; } /* the bars beside them stay one length */
+.row .spot small { font-size: 12px; font-weight: 400; color: var(--mist); }
+.list-title { margin: 22px 2px 8px; font-size: 16px; font-weight: 600; }
+.list-title small { font-size: 13px; font-weight: 400; color: var(--mist); margin-inline-start: 6px; }
+.row.hid { grid-template-columns: 110px minmax(0, 1fr) auto; }
 .empty { padding: 28px; text-align: center; color: var(--mist); background: var(--deck); border: 1px solid var(--line); border-radius: 14px; }
 
 /* token panel */
@@ -192,10 +214,15 @@ dialog input { width: 100%; font: inherit; padding: 9px 12px; border: 1px solid 
   .month { gap: 4px; }
   .mc { min-height: 76px; padding: 6px 6px 7px; border-radius: 9px; }
   .mc .dd { font-size: 18px; }
+  .strip { gap: 0; border-radius: 2px; overflow: hidden; } /* on a busy day the gaps alone would fill the cell */
+  .strip i { border-radius: 0; }
   .mc .meta, .mc .tag, .mc .hrs { display: none; }
   .mc.is-closed .meta, .mc.is-unpub .meta, .mc.is-empty .meta { display: block; font-size: 11px; }
+  .mc.is-closed.is-past .meta { display: none; } /* the day itself gives the reason; here it would stretch the whole row */
   .mc .free { font-size: 11px; }
-  .day-head .dd { font-size: 28px; }
+  .view-head { gap: 10px; }
+  .view-head .dd { font-size: 27px; }
+  .row.hid { grid-template-columns: minmax(0, 1fr) auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
