@@ -34,6 +34,30 @@ export function expandMonth(file) {
   };
 }
 
+/**
+ * One recorded day in the schedule's day shape ({ date, open, close, closed, sessions }), plus what the
+ * public schedule doesn't have: `hidden` (bookings only the CMS export showed) and `removed` (how many
+ * sessions the park took off the schedule before they ran). `month` is an expanded month file.
+ * From midnight until the next update yesterday isn't final yet: `scheduled`, its sessions in the last
+ * schedule, tells which recorded rows the park had already taken off.
+ */
+export function pastDay(date, month, scheduled = null) {
+  const rows = month.sessions.filter(r => r.date === date);
+  const isRemoved = r => r.kind === 'removed' || (scheduled && r.final === false && !scheduled.some(s => s.id === r.id));
+  const sessions = rows
+    .filter(r => r.kind !== 'hidden' && !isRemoved(r))
+    .map(r => ({ ...r, spotsLeft: Math.max(0, r.capacity - r.booked) }));
+  return {
+    date,
+    open: sessions.map(s => s.start).sort()[0] ?? null,
+    close: sessions.map(s => s.end).sort().at(-1) ?? null,
+    closed: month.closed.find(c => c.date === date)?.text ?? null,
+    sessions,
+    hidden: rows.filter(r => r.kind === 'hidden'),
+    removed: rows.filter(isRemoved).length,
+  };
+}
+
 export const PERIODS = { '30d': 30, '90d': 90, '12m': 365, all: null };
 export const DEFAULT_PERIOD = '90d';
 

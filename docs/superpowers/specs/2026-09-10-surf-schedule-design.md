@@ -159,6 +159,8 @@ Static HTML, CSS and plain JavaScript modules. No build step, no dependencies.
 
 ### Views
 
+> Amended 22.12.2026: [2026-12-22-schedule-backlog-design.md](2026-12-22-schedule-backlog-design.md) adds arrows, a date picker and past days to all three views, and makes the month view a calendar month.
+
 The view lives in the URL hash (`#day`, `#week`, `#month`) so it can be bookmarked. With no hash, the default is `#week` at 720 px wide or more and `#day` below that.
 
 **Week:** the 7 days starting today, drawn as a calendar. Today is the first column (rightmost), next to the hour column.

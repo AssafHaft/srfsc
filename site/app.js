@@ -4,7 +4,8 @@ import { CODE_LENGTH, checkCode, codeFrom } from './lib/gate.mjs';
 import { HE_DAYS, addDays, dayOfWeek, formatAge, israelTime, israelToday, monthsBetween, shortDate } from './lib/time.mjs';
 import { isStale } from './lib/stale.mjs';
 import { RefreshError, refresh } from './lib/refresh.mjs';
-import { renderDay, renderLevelChips, renderMonth, renderWeek } from './lib/render.mjs';
+import { renderDay, renderHeading, renderLevelChips, renderMonth, renderWeek } from './lib/render.mjs';
+import { clampDate, mergeDays, monthsForPage, pageDates, stepDate } from './lib/paging.mjs';
 import { DEFAULT_PERIOD, PERIODS, expandMonth, monthsNeeded, periodRange } from './lib/history.mjs';
 import { analyse } from './lib/analytics.mjs';
 import { insights } from './lib/insights.mjs';
@@ -16,6 +17,11 @@ const PERIOD_KEY = 'srfsc.period';
 const VIEWS = ['day', 'week', 'month'];
 const ANALYSIS = 'analysis';
 const HISTORY_URL = 'data/history/';
+const STEP_LABELS = {
+  day: ['היום הקודם', 'היום הבא'],
+  week: ['השבוע הקודם', 'השבוע הבא'],
+  month: ['החודש הקודם', 'החודש הבא'],
+};
 const $ = selector => document.querySelector(selector);
 
 // localStorage can throw (private mode, blocked storage); the page must still work.
@@ -54,7 +60,7 @@ const state = {
   schedule: null,
   tab: location.hash === `#${ANALYSIS}` ? ANALYSIS : 'schedule',
   view: initialView(),
-  day: null,
+  day: null, // the date the schedule is on; null follows today, past midnight too
   levels: savedLevels(),
   showPast: false,
   refreshing: false,
@@ -66,7 +72,27 @@ const state = {
 
 function context() {
   const now = new Date();
-  return { today: israelToday(now), now: israelTime(now), levels: state.levels, showPast: state.showPast };
+  const today = israelToday(now);
+  return { today, now: israelTime(now), day: state.day ?? today, levels: state.levels, showPast: state.showPast };
+}
+
+/** How far the schedule goes: from the first recorded day to the last published one. */
+function limits() {
+  const today = israelToday();
+  const { publishedThrough } = state.schedule;
+  return { today, first: state.history.index?.first ?? null, last: publishedThrough > today ? publishedThrough : today, publishedThrough };
+}
+
+/** Puts the schedule on a date; today is kept as null so it moves on with the clock. */
+function goTo(date) {
+  state.day = date === israelToday() ? null : date;
+  state.showPast = false;
+  retryHistory();
+}
+
+/** Moving on after a failed load tries again instead of repeating the error. */
+function retryHistory() {
+  if (state.history.status === 'error') state.history.status = 'idle';
 }
 
 function renderFreshness() {
@@ -88,11 +114,37 @@ async function fetchJson(url) {
   return res.json();
 }
 
-/** Month files the current period needs that the history has and we haven't loaded. */
+/** Months the page on screen reads from the history: the analysed period, or the past days shown. */
+function neededMonths() {
+  if (state.tab === ANALYSIS) return monthsNeeded(currentRange());
+  const { day } = context();
+  return monthsForPage(pageDates(state.view, day, limits()), limits());
+}
+
+/** Those the history has and we haven't loaded; null while the index itself is missing. */
 function missingMonths() {
   const { index, months } = state.history;
   if (!index) return null;
-  return monthsNeeded(currentRange()).filter(m => index.months.includes(m) && !months.has(m));
+  return neededMonths().filter(m => index.months.includes(m) && !months.has(m));
+}
+
+const monthRequests = new Map(); // in flight, so a month being read ahead is never fetched twice
+
+function fetchMonth(month) {
+  if (!monthRequests.has(month)) {
+    monthRequests.set(month, fetchJson(`${HISTORY_URL}${month}.json`)
+      .then(file => { state.history.months.set(month, expandMonth(file)); })
+      .finally(() => monthRequests.delete(month)));
+  }
+  return monthRequests.get(month);
+}
+
+/** Reads the month before the ones on screen, so going further back doesn't wait. */
+function readAhead() {
+  const { index, months } = state.history;
+  const [earliest] = neededMonths();
+  const before = index.months[index.months.indexOf(earliest) - 1];
+  if (before && !months.has(before)) fetchMonth(before).catch(() => {}); // if it matters, the page asks again
 }
 
 async function loadHistory() {
@@ -100,9 +152,7 @@ async function loadHistory() {
   h.status = 'loading';
   try {
     h.index ??= await fetchJson(`${HISTORY_URL}index.json`);
-    const missing = missingMonths();
-    const files = await Promise.all(missing.map(m => fetchJson(`${HISTORY_URL}${m}.json`)));
-    files.forEach((file, i) => h.months.set(missing[i], expandMonth(file)));
+    await Promise.all(missingMonths().map(fetchMonth));
     h.status = 'ready';
   } catch {
     h.status = 'error';
@@ -159,28 +209,65 @@ function takeHistory(extras) {
   return ok;
 }
 
+// ---------- schedule tab ----------
+
+function renderScheduleTab() {
+  const ctx = context();
+  const range = limits();
+  const h = state.history;
+  const dates = pageDates(state.view, ctx.day, range);
+  const missing = missingMonths();
+  const lacking = missing === null ? monthsForPage(dates, range).length > 0 : missing.length > 0;
+  ctx.loading = lacking && h.status !== 'error';
+  $('#history-error').hidden = !(lacking && h.status === 'error');
+  // the index alone (a small file) tells how far back the arrows may go
+  if (h.status !== 'loading' && h.status !== 'error' && (missing === null || missing.length)) loadHistory();
+  else if (!lacking && state.day && h.index) readAhead();
+
+  const schedule = mergeDays(state.schedule, h.months, dates, range);
+  $('#heading').innerHTML = renderHeading(state.view, schedule, ctx);
+  document.querySelectorAll('.nav [data-step]').forEach(b => {
+    const n = Number(b.dataset.step);
+    b.disabled = stepDate(state.view, ctx.day, n, range) === null;
+    b.setAttribute('aria-label', STEP_LABELS[state.view][n < 0 ? 0 : 1]);
+  });
+  const jump = $('#jump-date');
+  jump.min = range.first ?? '';
+  jump.max = range.last;
+  jump.value = ctx.day;
+
+  // a page of only past days waits for its history; pages with upcoming days show those meanwhile
+  if (lacking && dates.at(-1) < ctx.today) {
+    $('#view').innerHTML = ctx.loading ? '<p class="empty">טוען היסטוריה…</p>' : '';
+    return;
+  }
+  $('#view').innerHTML = state.view === 'week' ? renderWeek(schedule, ctx)
+    : state.view === 'month' ? renderMonth(schedule, ctx)
+      : renderDay(schedule, ctx.day, ctx);
+}
+
+function step(n) {
+  const next = stepDate(state.view, context().day, n, limits());
+  if (next === null) return;
+  goTo(next);
+  render();
+}
+
 // ---------- rendering ----------
 
 function render() {
   if (!state.schedule) return;
-  const ctx = context();
-  if (!state.day || state.day < ctx.today) state.day = ctx.today;
   const analysis = state.tab === ANALYSIS;
   document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)));
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
   $('#view-seg').hidden = analysis;
+  $('#view-head').hidden = analysis;
   $('#period-seg').hidden = !analysis;
   $('#compare-note').hidden = !analysis;
   $('#period-seg').innerHTML = renderPeriods(state.period);
   $('#levels').innerHTML = renderLevelChips(state.levels);
-  if (analysis) {
-    renderAnalysisTab();
-  } else {
-    $('#history-error').hidden = true;
-    $('#view').innerHTML = state.view === 'week' ? renderWeek(state.schedule, ctx)
-      : state.view === 'month' ? renderMonth(state.schedule, ctx)
-        : renderDay(state.schedule, state.day, ctx);
-  }
+  if (analysis) renderAnalysisTab();
+  else renderScheduleTab();
   renderFreshness();
 }
 
@@ -193,6 +280,7 @@ async function load() {
     render();
   } catch {
     $('#load-error').hidden = false;
+    $('#view-head').hidden = true;
     $('#view').innerHTML = '';
   }
 }
@@ -205,6 +293,7 @@ function setView(view) {
 
 function setTab(tab) {
   state.tab = tab;
+  retryHistory();
   history.replaceState(null, '', `#${tab === ANALYSIS ? ANALYSIS : state.view}`);
 }
 
@@ -307,14 +396,15 @@ document.addEventListener('click', event => {
   if (d.jump) return document.getElementById(`a-${d.jump}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (!state.schedule) return;
   if (d.action === 'reload-history') {
-    state.history.status = 'idle';
+    retryHistory();
+  } else if (d.action === 'today') {
+    goTo(israelToday());
   } else if (d.tab) {
     setTab(d.tab);
   } else if (d.view) {
     setView(d.view);
   } else if (d.day) {
-    state.day = d.day;
-    state.showPast = false;
+    goTo(d.day);
     setView('day');
   } else if (d.level !== undefined) {
     const level = Number(d.level);
@@ -322,11 +412,7 @@ document.addEventListener('click', event => {
     else state.levels.add(level);
     store.set(LEVELS_KEY, JSON.stringify([...state.levels]));
   } else if (d.step) {
-    const next = addDays(state.day, Number(d.step));
-    const last = state.schedule.publishedThrough ?? context().today;
-    if (next < context().today || next > last) return;
-    state.day = next;
-    state.showPast = false;
+    return step(Number(d.step));
   } else if ('togglePast' in d) {
     state.showPast = !state.showPast;
   } else if (d.period) {
@@ -338,6 +424,29 @@ document.addEventListener('click', event => {
     state.trendMetric = d.trendMetric;
   }
   render();
+});
+
+// The date input covers its button: a tap opens the phone's own picker, and showPicker does it on desktop.
+$('#jump-date').addEventListener('click', event => {
+  try { event.target.showPicker(); } catch { /* the browser opens it by itself, or the date can be typed */ }
+});
+
+$('#jump-date').addEventListener('change', event => {
+  const { value } = event.target;
+  if (!state.schedule || value < '2000') return; // cleared, or a year that's still being typed
+  goTo(clampDate(value, limits()));
+  render();
+});
+
+// Arrow keys do what the arrows on screen do: left is ahead and right is back, as Hebrew reads.
+document.addEventListener('keydown', event => {
+  const n = { ArrowLeft: 1, ArrowRight: -1 }[event.key];
+  if (!n || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  if (!state.schedule || state.tab === ANALYSIS || $('#token-panel').open) return;
+  const scroller = event.target.closest?.('.week-scroll');
+  if (scroller && scroller.scrollWidth > scroller.clientWidth) return; // the keys scroll a week wider than the screen
+  event.preventDefault();
+  step(n);
 });
 
 window.addEventListener('hashchange', () => {

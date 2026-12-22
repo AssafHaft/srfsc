@@ -1,5 +1,5 @@
 // Pure view logic over the schedule model (spec section 6). No DOM here.
-import { addDays, dayOfWeek, daysBetween, minutes, HE_MONTHS } from './time.mjs';
+import { minutes, HE_MONTHS } from './time.mjs';
 
 const AREA_ORDER = { reef: 0, bay: 1 };
 
@@ -57,16 +57,30 @@ export function layoutBlocks(blocks) {
   return out;
 }
 
-/** A reef block's two sides. `shared` = one session on both sides (or only one side exists). */
-export function reefSides(block) {
-  const right = block.sessions.find(s => s.side === 'right') ?? null;
-  const left = block.sessions.find(s => s.side === 'left') ?? null;
-  const shared = !right || !left || (right.name === left.name && right.level === left.level);
-  return { right, left, shared };
-}
+const sameSession = (a, b) => a.name === b.name && a.level === b.level;
 
-/** The 7 dates of the week view, starting today. */
-export const weekDates = today => Array.from({ length: 7 }, (_, i) => addDays(today, i));
+/**
+ * A reef block's sessions as lines of { right, left, shared }. `shared` = one session on both sides, or
+ * on one side only; otherwise two different sessions run side by side. Usually one line; more when the
+ * park lists several sessions on the same side at the same time.
+ */
+export function reefLines(block) {
+  const rights = block.sessions.filter(s => s.side === 'right');
+  const lefts = block.sessions.filter(s => s.side === 'left');
+  const lines = [];
+  const alone = [];
+  for (const right of rights) {
+    const i = lefts.findIndex(left => sameSession(left, right));
+    if (i < 0) alone.push(right);
+    else lines.push({ right, left: lefts.splice(i, 1)[0], shared: true });
+  }
+  for (let i = 0; i < Math.max(alone.length, lefts.length); i++) {
+    const right = alone[i] ?? null;
+    const left = lefts[i] ?? null;
+    lines.push({ right, left, shared: !right || !left });
+  }
+  return lines;
+}
 
 /** Whole hours covering every session of the given days: { from, to }. Defaults to 6–22. */
 export function hourRange(days) {
@@ -76,13 +90,6 @@ export function hourRange(days) {
     from: Math.floor(Math.min(...sessions.map(s => minutes(s.start))) / 60),
     to: Math.ceil(Math.max(...sessions.map(s => minutes(s.end))) / 60),
   };
-}
-
-/** Month view: from this week's Sunday through the week holding `publishedThrough`, plus one week. */
-export function monthDates(today, publishedThrough) {
-  const start = addDays(today, -dayOfWeek(today));
-  const weeks = Math.floor(daysBetween(start, publishedThrough ?? today) / 7) + 2;
-  return Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i));
 }
 
 /** "ספטמבר 2026" or "ספטמבר–אוקטובר 2026" for a list of dates. */
@@ -103,12 +110,13 @@ export const isPast = (session, date, today, now) => date === today && session.e
 /** Running right now. */
 export const isNow = (session, date, today, now) => date === today && session.start <= now && now < session.end;
 
-/** For month cells: total spots left and the reef levels in time order (one per reef block). */
+/** Totals for month cells and the day header, and the reef levels in time order (each once per reef block). */
 export function daySummary(day) {
   const sessions = day?.sessions ?? [];
   return {
     freeSpots: sessions.reduce((n, s) => n + s.spotsLeft, 0),
-    levels: groupBlocks(sessions).filter(b => b.area === 'reef').map(b => b.sessions[0].level),
+    booked: sessions.reduce((n, s) => n + s.booked, 0),
+    levels: groupBlocks(sessions).filter(b => b.area === 'reef').flatMap(b => [...new Set(b.sessions.map(s => s.level))]),
   };
 }
 
@@ -124,12 +132,13 @@ export function dayRows(sessions) {
       for (const s of block.sessions) rows.push({ start, end, area, main: s, right: null, left: null });
       continue;
     }
-    const { right, left, shared } = reefSides(block);
-    if (shared) {
-      rows.push({ start, end, area, main: right ?? left, right, left });
-    } else {
-      rows.push({ start, end, area, main: right, right, left: null });
-      rows.push({ start, end, area, main: left, right: null, left });
+    for (const { right, left, shared } of reefLines(block)) {
+      if (shared) {
+        rows.push({ start, end, area, main: right ?? left, right, left });
+      } else {
+        rows.push({ start, end, area, main: right, right, left: null });
+        rows.push({ start, end, area, main: left, right: null, left });
+      }
     }
   }
   return rows;
@@ -143,4 +152,16 @@ export function displayName(name) {
     title: clean.replace(/\s*-\s*כולל.*$/, '').replace(/^L\d\s*[-–]?\s*/, '').trim(),
     note: clean.includes('כולל גלשן סופט') ? 'כולל גלשן סופט' : '',
   };
+}
+
+/** Hidden bookings (CMS import) as one row per time, area and category: { start, end, area, name, booked }. */
+export function hiddenRows(hidden) {
+  const rows = new Map();
+  for (const { start, end, area, name, booked } of hidden) {
+    const key = [start, end, area, name].join('|');
+    const row = rows.get(key);
+    if (row) row.booked += booked;
+    else rows.set(key, { start, end, area, name, booked });
+  }
+  return [...rows.values()].sort((a, b) => a.start.localeCompare(b.start) || AREA_ORDER[a.area] - AREA_ORDER[b.area] || b.booked - a.booked);
 }
