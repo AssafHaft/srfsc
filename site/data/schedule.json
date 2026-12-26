@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-26T18:26:41+02:00",
+  "fetchedAt": "2026-12-26T22:29:05+02:00",
   "publishedThrough": "2027-01-09",
   "days": [
     {
@@ -367,8 +367,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 17,
-          "spotsLeft": 1,
+          "booked": 16,
+          "spotsLeft": 2,
           "available": true,
           "blocked": false
         },
@@ -381,9 +381,9 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 15,
-          "spotsLeft": 0,
-          "available": false,
+          "booked": 14,
+          "spotsLeft": 1,
+          "available": true,
           "blocked": false
         },
         {
@@ -395,8 +395,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 7,
-          "spotsLeft": 8,
+          "booked": 8,
+          "spotsLeft": 7,
           "available": true,
           "blocked": false
         }
@@ -417,8 +417,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 1,
+          "spotsLeft": 17,
           "available": true,
           "blocked": false
         },
@@ -431,8 +431,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 1,
-          "spotsLeft": 17,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
@@ -445,8 +445,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
+          "booked": 5,
+          "spotsLeft": 10,
           "available": true,
           "blocked": false
         },
@@ -459,8 +459,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 6,
+          "spotsLeft": 9,
           "available": true,
           "blocked": false
         },
@@ -501,8 +501,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 6,
-          "spotsLeft": 9,
+          "booked": 8,
+          "spotsLeft": 7,
           "available": true,
           "blocked": false
         },
@@ -529,8 +529,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 1,
-          "spotsLeft": 17,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
@@ -543,8 +543,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 2,
-          "spotsLeft": 16,
+          "booked": 4,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
@@ -557,8 +557,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 7,
-          "spotsLeft": 8,
+          "booked": 11,
+          "spotsLeft": 4,
           "available": true,
           "blocked": false
         },
@@ -571,8 +571,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 15,
-          "booked": 6,
-          "spotsLeft": 9,
+          "booked": 7,
+          "spotsLeft": 8,
           "available": true,
           "blocked": false
         },
@@ -585,8 +585,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 12,
-          "booked": 0,
-          "spotsLeft": 12,
+          "booked": 1,
+          "spotsLeft": 11,
           "available": true,
           "blocked": false
         },
@@ -641,8 +641,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
+          "booked": 3,
+          "spotsLeft": 12,
           "available": true,
           "blocked": false
         },
@@ -777,7 +777,7 @@
     {
       "date": "2026-12-28",
       "open": "08:00",
-      "close": "19:00",
+      "close": "18:00",
       "closed": null,
       "sessions": [
         {
@@ -872,25 +872,11 @@
           "level": 3,
           "area": "reef",
           "side": "right",
-          "capacity": 12,
+          "capacity": 18,
           "booked": 0,
-          "spotsLeft": 12,
+          "spotsLeft": 18,
           "available": true,
           "blocked": false
-        },
-        {
-          "id": 50123,
-          "start": "11:00",
-          "end": "12:00",
-          "name": "סשן לונגבורד עם יונתן אמיר",
-          "level": 3,
-          "area": "reef",
-          "side": "right",
-          "capacity": 6,
-          "booked": 0,
-          "spotsLeft": 0,
-          "available": false,
-          "blocked": true
         },
         {
           "id": 50084,
@@ -1027,8 +1013,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 12,
-          "booked": 0,
-          "spotsLeft": 12,
+          "booked": 1,
+          "spotsLeft": 11,
           "available": true,
           "blocked": false
         },
@@ -1072,20 +1058,6 @@
           "booked": 1,
           "spotsLeft": 19,
           "available": true,
-          "blocked": false
-        },
-        {
-          "id": 49043,
-          "start": "18:00",
-          "end": "19:00",
-          "name": "L5 - Expert  (T2 Only)",
-          "level": 5,
-          "area": "reef",
-          "side": "left",
-          "capacity": 2,
-          "booked": 2,
-          "spotsLeft": 0,
-          "available": false,
           "blocked": false
         }
       ]
@@ -1519,8 +1491,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 1,
-          "spotsLeft": 14,
+          "booked": 2,
+          "spotsLeft": 13,
           "available": true,
           "blocked": false
         },
@@ -2017,8 +1989,8 @@
           "area": "reef",
           "side": "left",
           "capacity": 18,
-          "booked": 0,
-          "spotsLeft": 18,
+          "booked": 2,
+          "spotsLeft": 16,
           "available": true,
           "blocked": false
         },
@@ -2031,8 +2003,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 15,
-          "booked": 0,
-          "spotsLeft": 15,
+          "booked": 1,
+          "spotsLeft": 14,
           "available": true,
           "blocked": false
         },
@@ -2649,8 +2621,8 @@
           "area": "bay",
           "side": "right",
           "capacity": 5,
-          "booked": 0,
-          "spotsLeft": 5,
+          "booked": 1,
+          "spotsLeft": 4,
           "available": true,
           "blocked": false
         },
@@ -4285,8 +4257,8 @@
           "area": "reef",
           "side": "right",
           "capacity": 18,
-          "booked": 1,
-          "spotsLeft": 17,
+          "booked": 0,
+          "spotsLeft": 18,
           "available": true,
           "blocked": false
         },
